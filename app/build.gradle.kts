@@ -4,10 +4,11 @@ plugins {
 
 android {
     namespace = "com.example.day02"
-    compileSdk {
-        version = release(36) {
-            minorApiLevel = 1
-        }
+
+    compileSdk =  37
+
+    buildFeatures{
+        viewBinding = true
     }
 
     defaultConfig {
@@ -42,4 +43,10 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
+
+    // ViewModel နှင့် LiveData အတွက်
+    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.6.2")
+    implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.6.2")
+    // 'by viewModels()' ကို Activity တွင် သုံးနိုင်ရန်
+    implementation("androidx.activity:activity-ktx:1.8.0")
 }
