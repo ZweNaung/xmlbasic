@@ -12,7 +12,7 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
 
-    private val viewModel: MainViewModel by viewModels()
+    private val userViewModel: UserViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -20,19 +20,14 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        viewModel.post.observe(this){postData ->
-            binding.titleTextView.text = postData.title
-        }
+        userViewModel.userList.observe(this){ users ->
 
-        viewModel.error.observe(this){errorMessage ->
-            binding.titleTextView.text = errorMessage
+            binding.titleTextView.text = "စုစုပေါင်း User အရေအတွက်: ${users.size}"
         }
 
         binding.fetchButton.setOnClickListener {
-            binding.titleTextView.text = "Loading..."
+            val name = binding
         }
-
-        viewModel.fetchPost()
 
     }
 }
